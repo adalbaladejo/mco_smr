@@ -1,0 +1,138 @@
+---
+title: "Patients bloqués en MCO : analyse des séjours PMSI"
+lang: fr
+date: today
+format:
+  html:
+    embed-resources: true
+    toc: true
+    toc-location: left
+    theme: default
+    fig-width: 7
+    fig-height: 3
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: preparation
+library(ggplot2)
+for (f in list.files("R", pattern = "[.]R$", full.names = TRUE)) source(f, encoding = "UTF-8")
+
+cfg <- lire_config()
+brut <- lire_sejours(cfg)
+d <- joindre_tarifs(brut, lire_tarifs(cfg$calcul$tarifs))
+d$recette <- recette_mco(d)
+d <- reperer(d, cfg$regles)
+d <- ajouter_gain(d, cfg$calcul)
+r <- resultats(d, cfg)
+ecrire_json(r, "resultats/resultats.json")
+
+nombre <- function(x) ifelse(is.na(x), "masqué", format(round(x), big.mark = " ", trim = TRUE))
+euros <- function(x) ifelse(is.na(x), "masqué", paste(nombre(x), "€"))
+J <- paste0("J", cfg$calcul$jour_transfert)
+```
+
+```{r}
+#| results: asis
+if (r$fictif) cat("::: {.callout-warning}\n## Données fictives\nCe rapport a été produit avec des séjours inventés. Aucun chiffre ne décrit un hôpital réel. Pour analyser vos séjours, changez `source` dans la configuration.\n:::\n")
+```
+
+## Ce que contient le fichier
+
+```{r}
+lus <- attr(brut, "lus")
+qualite <- data.frame(
+  c("Séjours lus", "Écartés : moins d'une nuit, durée absente ou GHM en erreur", "Séjours analysés",
+    "Dont sans tarif 2026 trouvé (recette non calculée)", "Dont sans diagnostic principal",
+    "Dont sans destination de sortie", "Mois couverts"),
+  c(nombre(lus), nombre(lus - nrow(d)), nombre(nrow(d)), nombre(sum(is.na(d$recette))),
+    nombre(sum(d$dp == "")), nombre(sum(d$destination == "")), r$nb_mois))
+knitr::kable(qualite, col.names = c("", ""), align = "lr")
+```
+
+Une sortie au domicile n'a normalement pas de destination. Mais si **aucun** séjour n'en a, l'onglet « Sortie vers l'aval » sera vide à tort.
+
+## Vue d'ensemble
+
+`r nombre(r$bloques)` séjours sur `r nombre(r$sejours)` sont repérés par au moins un motif. Un même séjour peut apparaître dans plusieurs motifs : **les lignes ne s'additionnent pas.**
+
+```{r}
+val <- function(m, x) if (isTRUE(m$detail)) m[[x]] else NA
+tab <- do.call(rbind, lapply(r$motifs, function(m) data.frame(
+  m$titre, nombre(m$n), nombre(val(m, "duree_mediane")), nombre(val(m, "jours_attente")),
+  euros(val(m, "recette_par_jour")), euros(val(m, "gain")))))
+knitr::kable(tab, col.names = c("Motif", "Séjours", "Durée médiane (nuits)", paste("Nuits après", J),
+                                "Recette par jour", "Gain si lit libéré"), align = "lrrrrr")
+```
+
+Le gain compare la recette actuelle du lit avec celle d'un départ à `r J`, suivi d'autres séjours de médecine, lit rempli à `r round(100 * cfg$calcul$remplissage)` %. C'est une recette, pas un bénéfice. Elle est calculée aux tarifs publics 2026, hors coefficients et suppléments.
+
+## Détail par motif
+
+::: {.panel-tabset}
+
+```{r}
+#| results: asis
+barres <- function(x, titre) {
+  x$nom <- factor(x$nom, levels = rev(x$nom))
+  x$etiquette <- ifelse(is.na(x$n), "masqué", x$n)
+  print(ggplot(x, aes(n, nom)) + geom_col(fill = "#3f6fb8", width = .7, na.rm = TRUE) +
+    geom_text(aes(x = ifelse(is.na(n), 0, n), label = etiquette), hjust = -.15, size = 3.5) +
+    scale_x_continuous(expand = expansion(mult = c(0, .15))) +
+    labs(title = titre, x = NULL, y = NULL) + theme_minimal(base_size = 12) +
+    theme(panel.grid = element_blank(), axis.text.x = element_blank(), plot.title.position = "plot"))
+  cat("\n\n")
+}
+for (m in r$motifs) {
+  cat("\n### ", m$titre, "\n\n", m$definition, "\n\n", sep = "")
+  if (!isTRUE(m$detail)) {
+    cat(if (identical(m$n, 0L)) "Aucun séjour repéré." else sprintf("Moins de %d séjours : le détail est masqué.", r$seuil), "\n\n")
+    next
+  }
+  cat(sprintf("**%s séjours**, durée médiane de %s nuits (la moitié entre %s et %s). Ils ont occupé %s nuits après %s.\n\n",
+              nombre(m$n), nombre(m$duree_mediane), nombre(m$q1), nombre(m$q3), nombre(m$jours_attente), J))
+  barres(m$durees, "Durée du séjour")
+  barres(m$severite, "Niveau de sévérité")
+  if (nrow(m$ghm)) print(knitr::kable(m$ghm, col.names = c("Racine", "GHM les plus fréquents", "Séjours")))
+  cat("\n\n")
+}
+```
+
+:::
+
+## Les séjours qui pourraient prendre le lit
+
+```{r}
+#| results: asis
+if (is.null(r$suivants)) cat("Trop peu de séjours pour un résumé.\n") else
+  cat(sprintf("%s séjours de médecine non bloqués : **%s nuits** et **%s** en moyenne.\n", nombre(r$suivants$n),
+              format(r$suivants$duree_moyenne, decimal.mark = ","), euros(r$suivants$recette_moyenne)))
+```
+
+## Les réglages changent-ils la conclusion ?
+
+Nombre de séjours de longue durée et gain estimé, selon le seuil choisi.
+
+```{r}
+sens <- do.call(rbind, lapply(c(21, 30, 45, 60, 90), function(s) {
+  x <- d[d$duree > s & !is.na(d$gain), ]
+  petit <- nrow(x) < r$seuil
+  data.frame(paste("Plus de", s, "nuits"), nombre(if (petit) NA else nrow(x)), euros(if (petit) NA else sum(x$gain)))
+}))
+knitr::kable(sens, col.names = c("Seuil", "Séjours", "Gain si lit libéré"), align = "lrr")
+```
+
+## À garder en tête
+
+- Le PMSI ne dit pas qu'un patient est « bloqué ». Un séjour long peut être médicalement justifié. Relire un échantillon de dossiers est le seul moyen de connaître la part d'erreurs.
+- Les codes sociaux sont souvent oubliés : l'onglet « Codes » sous-estime probablement le problème.
+- Le PMSI décrit des séjours terminés. Les patients encore présents n'y sont pas.
+
+## Pour le dashboard
+
+Les totaux sont enregistrés dans `resultats/resultats.json`. Ce fichier ne contient aucune ligne par patient, et les effectifs de moins de `r r$seuil` sont masqués. Dans le dashboard, cliquez sur « Charger mes résultats ».
+
+Avant de le partager hors de l'hôpital, faites-le valider par le DIM.

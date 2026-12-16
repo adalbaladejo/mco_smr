@@ -1,0 +1,21 @@
+# Aucune donnée ni aucun résultat réel ne doit partir sur GitHub
+donnees/*
+resultats/*
+!donnees/LISEZMOI.txt
+!resultats/LISEZMOI.txt
+config.local*
+resultats*.json
+*.rsa
+*.rss
+*.rha
+*.rhs
+*.zip
+*_files/
+*_cache/
+.quarto/
+.Rhistory
+.RData
+
+/.quarto/
+
+**/*.quarto_ipynb

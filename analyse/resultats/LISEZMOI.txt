@@ -1,0 +1,1 @@
+L'analyse écrit ici le rapport et resultats.json. Le contenu de ce dossier est ignoré par Git.

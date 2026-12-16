@@ -13,6 +13,7 @@ Les réglages restent dans le navigateur. Ne saisir aucune donnée de patient.
 ## Documents
 
 - [JUSTIFICATIF.md](JUSTIFICATIF.md) : raisonnement, formules, exemple détaillé, résultats et limites.
+- [analyse/](analyse/README.md) : analyse Quarto à lancer sur un poste de l'hôpital, pour charger de vrais totaux PMSI dans le dashboard.
 - [SOURCES.md](SOURCES.md) : sources, et ce qui a été réellement lu.
 
 ## Limites

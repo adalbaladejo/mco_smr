@@ -1,0 +1,1 @@
+Placez ici vos fichiers PMSI. Le contenu de ce dossier est ignoré par Git.

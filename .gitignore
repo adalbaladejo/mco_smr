@@ -1,0 +1,50 @@
+# Aucune donnée de patient ni aucun résultat réel ne doit partir sur GitHub.
+
+# Dossiers de données et de résultats, où qu'ils soient
+**/donnees/*
+data/
+**/resultats/*
+
+# Fichiers PMSI et archives
+*.rsa
+*.rss
+*.rum
+*.rha
+*.rhs
+*.ano
+*.rsf
+*.rsfa
+*.zip
+*.7z
+*.gz
+# Les exports PMSI sont souvent en .txt
+*.txt
+!LISEZMOI.txt
+
+# Tableaux et bases
+*.csv
+*.tsv
+*.xls
+*.xlsx
+*.ods
+*.parquet
+*.sqlite
+*.db
+*.rds
+*.RData
+*.sas7bdat
+# Exception : les tarifs publics
+!analyse/tarifs/ghs_*.csv
+
+# Résultats de l'analyse et réglages locaux
+resultats*.json
+config.local*
+patients_bloques*.html
+
+# Fichiers de travail de R et Quarto
+.quarto/
+*_files/
+*_cache/
+.Rhistory
+.Rproj.user/
+.Renviron

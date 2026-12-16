@@ -1,0 +1,53 @@
+# Réglages de l'analyse. Pour vos réglages réels, copiez ce fichier sous le nom
+# config.local.yml : il est lu en priorité et n'est jamais envoyé sur GitHub.
+
+# D'où viennent les séjours : fictif, csv, pmeasyr ou base
+source: fictif
+
+csv:
+  fichier: donnees/sejours.csv
+  separateur: ";"
+  encodage: UTF-8
+  # À droite, le nom de la colonne dans VOTRE fichier.
+  # Laissez vide une colonne absente : seuls duree et ghm sont obligatoires.
+  colonnes:
+    id_sejour: id_sejour
+    annee: annee
+    mois: mois
+    duree: duree              # en nuits
+    ghm: ghm
+    ghs: ghs
+    dp: dp
+    dr: dr
+    das: das                  # tous les diagnostics associés dans une seule cellule
+    mode_sortie: mode_sortie  # 6 mutation, 7 transfert, 8 domicile, 9 décès
+    destination: destination  # 2 SMR, 3 longue durée, 7 hébergement médico-social
+
+pmeasyr:                      # fichiers RSA, nommés finess.annee.mois.rsa
+  finess: "000000000"
+  annees: [2025]
+  mois: 12
+  dossier: donnees
+
+base:                         # connexion ODBC déclarée sur le poste
+  dsn: NOM_DE_LA_SOURCE
+  requete: requetes/sejours.sql
+
+# Comment repérer un patient bloqué
+regles:
+  duree_longue: 30            # onglet 1 : plus de 30 nuits
+  duree_min_forfait: 14       # onglet 2 : au-delà de la borne haute ET au moins 14 nuits
+  duree_min_codes: 14         # onglet 3 : code social ET au moins 14 nuits
+  duree_min_sortie: 14        # onglet 4 : sortie vers l'aval ET au moins 14 nuits
+  codes: [Z751, Z59, Z74, Z60]
+  destinations: ["2", "3", "7"]
+
+# Comment estimer ce que le lit libéré aurait permis
+calcul:
+  jour_transfert: 14
+  remplissage: 0.8
+  jours_vides: 1
+  tarifs: tarifs/ghs_2026.csv
+
+# Confidentialité : tout effectif sous ce seuil est masqué
+seuil_petits_effectifs: 11

@@ -198,7 +198,7 @@ Démence, 8 semaines, transfert à J14. Le lit de MCO est gagnant à partir d'en
 
 ### Le séjour est de sévérité 4
 
-Démence, 6 mois, transfert à J14. Le niveau 4 n'est pas proposé dans l'outil, car il est jugé peu probable pour ces patients.
+Démence, 6 mois, transfert à J14. Le niveau 4 concerne les patients les plus lourds. La journée d'attente y est mieux payée en MCO : le gain vient alors seulement du lit libéré.
 
 | Niveau | Seuil | Forfait | Supplément par jour | Gain du lit de MCO | Patient seul, MCO puis SMR, sans réutiliser le lit |
 |---|---|---|---|---|---|
