@@ -126,6 +126,34 @@ Transfert à J14, lit rempli à 80 %, service type.
 
 La recette du SMR ne s'ajoute que si le SMR appartient à l'établissement et que le lit aurait été libre.
 
+### Même patient, même durée, sans transfert
+
+Ici, le séjour se passe entièrement en MCO ou entièrement en SMR. C'est l'encadré « Même patient, même durée » de l'outil.
+
+**8 semaines**
+
+| Cas | Tout en MCO | Tout en SMR | Écart SMR − MCO | Une semaine de plus en MCO | Une semaine de plus en SMR |
+|---|---|---|---|---|---|
+| Démence, attente d'EHPAD | 8 761 € | 10 686 € | +1 925 € | +1 018 € | +1 235 € |
+| Korsakoff, devenir incertain | 8 733 € | 9 659 € | +926 € | +636 € | +1 140 € |
+| Logement brûlé | 10 293 € | 7 652 € | −2 641 € | +1 227 € | +939 € |
+| AVC avec hémiplégie | 11 063 € | 11 738 € | +675 € | +893 € | +1 555 € |
+| Fracture du col du fémur | 14 944 € | 10 014 € | −4 930 € | +1 372 € | +1 232 € |
+| Patient âgé polypathologique | 11 968 € | 9 037 € | −2 932 € | +1 394 € | +1 118 € |
+
+**6 mois (180 jours)**
+
+| Cas | Tout en MCO | Tout en SMR | Écart SMR − MCO | Une semaine de plus en MCO | Une semaine de plus en SMR |
+|---|---|---|---|---|---|
+| Démence, attente d'EHPAD | 26 797 € | 33 884 € | +7 087 € | +1 018 € | +1 338 € |
+| Korsakoff, devenir incertain | 19 994 € | 32 250 € | +12 256 € | +636 € | +1 326 € |
+| Logement brûlé | 32 037 € | 27 109 € | −4 927 € | +1 227 € | +1 159 € |
+| AVC avec hémiplégie | 26 875 € | 41 727 € | +14 852 € | +893 € | +1 745 € |
+| Fracture du col du fémur | 39 245 € | 34 115 € | −5 130 € | +1 372 € | +1 409 € |
+| Patient âgé polypathologique | 36 662 € | 32 226 € | −4 436 € | +1 394 € | +1 381 € |
+
+À durée égale, le SMR est mieux payé pour la démence, le Korsakoff et l'AVC. Le MCO est mieux payé pour le logement brûlé, la fracture du fémur et le patient polypathologique. Ce sont des recettes : sans le coût réel d'une journée dans chaque service, on ne peut pas conclure sur la rentabilité.
+
 ## 7. Ce qui peut faire tomber l'argument
 
 ### Le lit n'est pas rempli
@@ -176,24 +204,6 @@ Le patient bloqué y prend la place d'un autre. La recette du SMR n'est alors pa
 - **Z75.1 (attente d'une place) :** utilisable au premier plan en SMR seulement si cette attente est l'unique motif du séjour.
 - Le codage décrit la situation réelle du patient. Il ne se choisit pas pour atteindre un tarif.
 
-## 9. Ce qui a été vérifié, et ce qui ne l'a pas été
+## 9. Sources
 
-**Vérifié**
-
-- Les formules ont été recalculées par un second programme, sur les six cas, plusieurs durées et les trois types de service : aucun écart.
-- La formule SMR redonne les montants de l'exemple 0109SA1 du cours de PMSI.
-- Les GHS des six patients bloqués concordent entre deux référentiels ouverts, refpmsi et nomensland.
-
-**Non vérifié**
-
-- Les tarifs n'ont pas été comparés aux annexes officielles des arrêtés du 12 janvier 2026.
-- Les tarifs SMR viennent d'un seul référentiel.
-- Les groupes SMR et les niveaux de sévérité par défaut sont des choix plausibles, pas le résultat d'un groupage.
-- Pour les deux études sur la durée de séjour, seuls les résumés ou extraits ont été lus.
-- Le remplissage à 80 %, les 10 patients par an et le budget de 60 000 € sont des exemples.
-
-**Non compté :** coûts, coefficients prudentiel, géographique et Ségur, forfait journalier, médicaments en sus, transport, dotations.
-
-## 10. Sources
-
-La liste complète, avec ce qui a été réellement lu, est dans [SOURCES.md](SOURCES.md).
+La liste complète est dans [SOURCES.md](SOURCES.md).

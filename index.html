@@ -71,6 +71,14 @@ details summary{cursor:pointer;min-height:44px;font-weight:600;padding:10px 0}
  <div><label for="gme">Prise en charge en SMR</label><select id="gme"></select></div></div></details>
 </div></section>
 
+<style>
+.same{border:2px solid var(--ink);border-radius:8px;padding:clamp(16px,2.5vw,28px)}.duo{display:grid;gap:14px;margin:16px 0}@media(min-width:620px){.duo{grid-template-columns:1fr 1fr}}
+.duo>div{border-radius:6px;padding:16px 18px}.duo .big{font-size:clamp(34px,4.4vw,52px);font-weight:700;white-space:nowrap;margin:4px 0}.duo p{margin:0}.duo p+p{margin-top:8px;padding-top:8px;border-top:1px solid currentColor}.same>p:last-child{margin:0}
+</style>
+<section class="band" style="padding-top:0"><div class="in"><div class="same"><h2>Même patient, même durée : qui est payé combien ?</h2><p id="sq"></p>
+<div class="duo" aria-live="polite"><div class="m"><b id="s1h"></b><div class="big" id="s1"></div><p id="s1d"></p><p id="s1w"></p></div><div class="s"><b id="s2h"></b><div class="big" id="s2"></div><p id="s2d"></p><p id="s2w"></p></div></div>
+<p id="sv" style="font-weight:600"></p><p class="hint">Ce sont des recettes, pas des bénéfices. Pour dire si un séjour est rentable, il faut aussi le coût réel d'une journée dans chaque service.</p></div></div></section>
+
 <section class="band zone"><div class="in"><h2>Le raisonnement en quatre étapes</h2><ol class="why" id="why"></ol></div></section>
 
 <style>
@@ -178,6 +186,10 @@ function draw(){z.N=cl(z.N,21,540);z.J=cl(z.W,5,Math.min(120,z.N-8));const r=cal
  $('ax').innerHTML=[0,r.J,T].filter((v,i)=>i!==1||(v/T*LW>70&&(T-v)/T*LW>70)).map(v=>`<span style="left:${v/T*100}%">${v===T?L:v?'J'+v:'Entrée'}</span>`).join('');
  const B=z.A[1];
  $('why').innerHTML=[['Le patient bloqué occupe le lit.',`Pendant ${L}, ce lit ne rapporte que ${eur(r.a)}, soit ${eur(r.a/r.N)} par jour.`],[r.J>=z.A[0]?`À J${r.J}, le forfait de MCO est acquis.`:`À J${r.J}, le forfait de MCO est encore réduit.`,`L'hôpital touche ${eur(r.m)} pour ce séjour${r.J<=B?', la même somme que pour une sortie à J'+B:''}.`],['Le lit accueille de nouveaux patients.',`${jr(r.S)} libérés, soit ${pl(r.k,'séjour')} de durées variées. Avec ${z.fill} % de chance de remplir le lit : ${eur(r.r)}.`],['Le patient continue sa prise en charge en SMR.',z.own?`Le SMR est payé selon les nuits : ${eur(r.s)} en plus pour l'établissement.`:`Le SMR externe touche ${eur(r.sv)}. Il a donc lui aussi une recette pour ce patient.`]].map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('');
+ const sa=mco(r.N),sb=smr(r.N),wa=mco(r.N+7)-sa,wb=smr(r.N+7)-sb,sd=Math.round(sb-sa),wd=Math.round(wb-wa);
+ $('sq').textContent=`Une seule prise en charge de ${L}, entièrement en MCO ou entièrement en SMR.`;$('s1h').textContent=`${L} en MCO`;$('s2h').textContent=`${L} en SMR`;$('s1').textContent=eur(sa);$('s2').textContent=eur(sb);
+ $('s1d').textContent=`soit ${eur(sa/r.N)} par jour en moyenne`;$('s2d').textContent=`soit ${eur(sb/r.N)} par jour en moyenne`;$('s1w').textContent=wa<1?'Une semaine de plus ne rapporte rien.':`Une semaine de plus rapporte ${eur(wa)}.`;$('s2w').textContent=`Une semaine de plus rapporte ${eur(wb)}.`;
+ $('sv').textContent=(sd>0?`Sur cette durée, le SMR est payé ${eur(sd)} de plus que le MCO`:`Sur cette durée, le MCO est payé ${eur(-sd)} de plus que le SMR`)+(wd>0?(sd>0?', et l\'écart se creuse si le séjour s\'allonge.':', mais l\'écart se réduit si le séjour s\'allonge.'):(sd>0?', mais l\'écart se réduit si le séjour s\'allonge.':'. Pour ce cas, le transfert se justifie par le lit libéré, pas par le tarif du SMR.'));
  const d1=r.m-r.a,M=Math.max(r.a,r.m+r.r+r.s,1);$('wfs').textContent=`Le lit de MCO rapporte ${eur(r.a/r.N)} par jour sans transfert, et ${eur((r.m+r.r)/r.N)} par jour avec.`;
  $('wf').innerHTML=row('Tout en MCO',0,r.a,M,'m',eur(r.a),1)+(d1<0?row('Suppléments MCO perdus',r.m,-d1,M,'lost',sg(d1)):'')+row('Nouveaux patients dans le lit',r.m,r.r,M,'n',sg(r.r))+row(z.own?'Séjour de SMR':'Séjour de SMR (payé ailleurs)',r.m+r.r,r.s,M,'s',z.own?sg(r.s):'0 €')+row('Avec transfert à J'+r.J,0,r.m+r.r+r.s,M,'m',eur(r.m+r.r+r.s),1);
  const js=[...new Set([7,14,30,60,90,r.J])].filter(j=>j<=r.N-8).sort((a,b)=>a-b),gs=js.map(j=>calc(j)),G=Math.max(1,...gs.map(x=>x.bed)),f=gs[0],e=gs[gs.length-1];
