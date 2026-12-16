@@ -128,7 +128,7 @@ La recette du SMR ne s'ajoute que si le SMR appartient à l'établissement et qu
 
 ### Même patient, même durée, sans transfert
 
-Ici, le séjour se passe entièrement en MCO ou entièrement en SMR. C'est l'encadré « Même patient, même durée » de l'outil.
+Ici, le séjour se passe entièrement en MCO ou entièrement en SMR. L'outil affiche ce total dans son premier tableau, pour la durée choisie.
 
 **8 semaines**
 
@@ -153,6 +153,34 @@ Ici, le séjour se passe entièrement en MCO ou entièrement en SMR. C'est l'enc
 | Patient âgé polypathologique | 36 662 € | 32 226 € | −4 436 € | +1 394 € | +1 381 € |
 
 À durée égale, le SMR est mieux payé pour la démence, le Korsakoff et l'AVC. Le MCO est mieux payé pour le logement brûlé, la fracture du fémur et le patient polypathologique. Ce sont des recettes : sans le coût réel d'une journée dans chaque service, on ne peut pas conclure sur la rentabilité.
+
+### Après 3 mois : une journée et un mois
+
+C'est le premier tableau de l'outil.
+
+| Cas | Journée en MCO | Journée en SMR | Mois en MCO | Mois en SMR |
+|---|---|---|---|---|
+| Démence, attente d'EHPAD | 145 € | 191 € | 4 364 € | 5 733 € |
+| Korsakoff, devenir incertain | 91 € | 189 € | 2 724 € | 5 685 € |
+| Logement brûlé | 175 € | 166 € | 5 261 € | 4 965 € |
+| AVC avec hémiplégie | 128 € | 249 € | 3 826 € | 7 478 € |
+| Fracture du col du fémur | 196 € | 201 € | 5 879 € | 6 038 € |
+| Patient âgé polypathologique | 199 € | 197 € | 5 974 € | 5 919 € |
+
+### Cinq patients bloqués pendant 4 mois
+
+Transfert à J14, lit rempli à 80 %, lit de MCO seul, sans la recette du SMR. Le poste de soignant est compté à 55 000 € par an, une hypothèse à remplacer par le coût réel de l'établissement.
+
+| Cas | Gain par patient | Pour 5 patients | Postes de soignant |
+|---|---|---|---|
+| Démence, attente d'EHPAD | +29 287 € | 146 000 € | 2,7 |
+| Korsakoff, devenir incertain | +34 623 € | 173 000 € | 3,1 |
+| Logement brûlé | +23 936 € | 120 000 € | 2,2 |
+| AVC avec hémiplégie | +31 174 € | 156 000 € | 2,8 |
+| Fracture du col du fémur | +22 534 € | 113 000 € | 2,0 |
+| Patient âgé polypathologique | +23 406 € | 117 000 € | 2,1 |
+
+Ce sont des recettes. Les patients suivants ont aussi un coût, qui n'est pas déduit ici.
 
 ## 7. Ce qui peut faire tomber l'argument
 

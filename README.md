@@ -2,7 +2,7 @@
 
 > **Version d'essai, non validée.** Outil personnel, non officiel, qui n'engage aucun établissement. À n'utiliser ni pour décider, ni pour coder, ni pour facturer.
 
-Une page HTML/JS autonome qui montre ce que change, en recettes, le transfert en SMR d'un patient qui bloque un lit de MCO : [adalbaladejo.github.io/mco_smr](Dashboard en ligne).
+Une page HTML/JS autonome qui montre ce que change, en recettes, le transfert en SMR d'un patient qui bloque un lit de MCO : [Dashboard en ligne](https://adalbaladejo.github.io/mco_smr/).
 
 ## Utilisation
 

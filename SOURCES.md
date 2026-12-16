@@ -32,10 +32,6 @@ Consultées le 15 décembre 2026.
 
 - Synthèse personnelle de PMSI, M2 2026-2027, d'après les cours de Sahar Bayat (EHESP, MCO) et de Patrick Le Gac (UGECAM, SMR).
 
-## Polices
-
-- [Inter](https://github.com/rsms/inter) et [Space Grotesk](https://github.com/floriankarsten/space-grotesk), licence SIL Open Font License 1.1, intégrées dans `index.html`.
-
 ## Ce qui n'a pas de source
 
-Ces valeurs sont des hypothèses, modifiables dans l'outil : répartition des motifs de séjour, remplissage à 80 %, un jour vide entre deux patients, sévérité et groupe SMR par défaut, 10 patients par an, budget de 60 000 €.
+Ces valeurs sont des hypothèses, modifiables dans l'outil : répartition des motifs de séjour, remplissage à 80 %, un jour vide entre deux patients, sévérité et groupe SMR par défaut, 5 patients bloqués pendant 4 mois, poste de soignant à 55 000 € par an.
